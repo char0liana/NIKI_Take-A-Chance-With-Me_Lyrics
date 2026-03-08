@@ -1,0 +1,225 @@
+/* Global reset */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Poppins",sans-serif;
+}
+
+/* Page background (animated gradient) */
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:linear-gradient(135deg,#000000,#1a0012,#ff007a);
+background-size:400% 400%;
+animation:bgMove 12s infinite alternate;
+}
+
+/* Background animation */
+@keyframes bgMove{
+0%{background-position:left}
+100%{background-position:right}
+}
+
+/* Main player container */
+.player{
+
+width:720px;
+background:rgba(0,0,0,0.55);
+backdrop-filter:blur(18px);
+
+border-radius:22px;
+padding:35px;
+color:white;
+
+box-shadow:
+0 0 30px rgba(255,0,120,0.4),
+0 0 80px rgba(0,0,0,0.7);
+
+}
+
+/* Header (cover + song info) */
+.header{
+display:flex;
+gap:20px;
+align-items:center;
+margin-bottom:25px;
+}
+
+/* Album cover */
+.cover{
+
+width:120px;
+height:120px;
+border-radius:16px;
+
+background:linear-gradient(45deg,#ff007a,#ff4da6);
+
+box-shadow:
+0 0 20px #ff007a,
+0 0 40px #ff007a;
+
+}
+
+/* Song info */
+.song-info h1{
+font-size:28px;
+font-weight:600;
+}
+
+.song-info p{
+opacity:0.7;
+color:#ff7bbf;
+}
+
+/* Song title */
+.song-title{
+font-size:32px;
+color:white;
+letter-spacing:2px;
+}
+
+/* Special italic letter A */
+.special-a{
+font-family:'Playfair Display', serif;
+font-style:italic;
+}
+
+/* Lyrics container */
+.lyrics{
+
+margin-top:15px;
+height:270px;
+overflow:auto;
+
+padding:10px;
+font-size:20px;
+line-height:2.2;
+
+}
+
+/* Normal lyric line */
+.line{
+opacity:0.35;
+transition:0.35s;
+}
+
+/* Active lyric line */
+.active{
+
+opacity:1;
+color:#ff4da6;
+font-weight:600;
+
+text-shadow:
+0 0 10px #ff007a,
+0 0 20px #ff007a;
+
+}
+
+/* Extra space between lyric sections */
+.gap{
+margin-bottom:25px;
+}
+
+/* Player controls */
+.controls{
+margin-top:28px;
+display:flex;
+justify-content:center;
+}
+
+/* Play button */
+button{
+
+background:linear-gradient(45deg,#ff007a,#ff4da6);
+
+border:none;
+padding:14px 36px;
+border-radius:30px;
+
+color:white;
+font-size:17px;
+cursor:pointer;
+
+transition:0.3s;
+
+box-shadow:0 0 15px #ff007a;
+
+}
+
+/* Button hover effect */
+button:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 25px #ff007a,
+0 0 50px #ff007a;
+
+}
+
+/* Lyrics scrollbar */
+.lyrics::-webkit-scrollbar{
+width:6px;
+}
+
+.lyrics::-webkit-scrollbar-thumb{
+background:#ff007a;
+border-radius:10px;
+}
+
+/* Floating heart background */
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+/* Heart element */
+.hearts span{
+
+position:absolute;
+bottom:-50px;
+
+font-size:22px;
+color:#ff4da6;
+opacity:0.25;
+
+animation:floatHeart 12s linear infinite;
+
+}
+
+/* Random heart positions */
+.hearts span:nth-child(1){left:10%; animation-duration:12s;}
+.hearts span:nth-child(2){left:25%; animation-duration:16s;}
+.hearts span:nth-child(3){left:40%; animation-duration:14s;}
+.hearts span:nth-child(4){left:60%; animation-duration:18s;}
+.hearts span:nth-child(5){left:75%; animation-duration:13s;}
+.hearts span:nth-child(6){left:90%; animation-duration:17s;}
+
+/* Heart floating animation */
+@keyframes floatHeart{
+
+0%{
+transform:translateY(0) scale(0.8);
+opacity:0;
+}
+
+50%{
+opacity:0.4;
+}
+
+100%{
+transform:translateY(-110vh) scale(1.2);
+opacity:0;
+}
+
+}
